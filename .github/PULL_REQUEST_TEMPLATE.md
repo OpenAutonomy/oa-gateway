@@ -4,7 +4,7 @@
 
 ## Gate
 
-From [CONTRIBUTING.md](https://github.com/jburns3141/oa-gateway/blob/main/CONTRIBUTING.md):
+From [CONTRIBUTING.md](https://github.com/OpenAutonomy/oa-gateway/blob/main/CONTRIBUTING.md):
 
 - [ ] `cargo fmt --all`
 - [ ] `cargo clippy --workspace --all-targets --locked -- -D warnings`

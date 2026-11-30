@@ -1,6 +1,6 @@
 # Contributing
 
-OA-Gateway is an independent prototype under the MIT License. Pull requests are welcome.
+oa-gateway is an independent prototype under the MIT License. Pull requests are welcome.
 
 By participating in this project you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 

@@ -10,7 +10,7 @@ Fixes land on `main`; there is no backport branch to wait for.
 
 ## What this software assumes
 
-OA-Gateway is a prototype, and its security posture is the honest consequence of
+oa-gateway is a prototype, and its security posture is the honest consequence of
 that: **there is no authorization, and authentication exists only as an
 opt-in exception on one adapter.** By default, any peer that can open a
 connection to an adapter port can publish under any service identity,

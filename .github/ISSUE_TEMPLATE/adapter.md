@@ -12,4 +12,4 @@ Framing, handshake, and any schema logic. The engine stays protocol-agnostic.
 
 **Why this is an adapter, not a core change**
 
-See [docs/writing-an-adapter.md](https://github.com/jburns3141/oa-gateway/blob/main/docs/writing-an-adapter.md).
+See [docs/writing-an-adapter.md](https://github.com/OpenAutonomy/oa-gateway/blob/main/docs/writing-an-adapter.md).

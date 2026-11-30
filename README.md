@@ -1,13 +1,13 @@
-# OA-Gateway
+# oa-gateway
 
 [![CI](https://github.com/OpenAutonomy/oa-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenAutonomy/oa-gateway/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![OA-Gateway: multi-protocol gateway bridging ActiveMQ, DDS, and WebSockets](docs/oa-gateway-banner.png)
+![oa-gateway: multi-protocol gateway bridging ActiveMQ, DDS, and WebSockets](docs/oa-gateway-banner.png)
 
-## Introduction
+**Multi-protocol gateway host binary**
 
-OA-Gateway is a multi-protocol message gateway written in Rust. It bridges WebSocket, ActiveMQ (STOMP), and DDS traffic through one protocol-agnostic routing core, and speaks OMS (Open Mission Systems), UCI (Universal Command and Control Interface), and A-GRA so it can interoperate with systems built on those standards.
+Written in Rust, oa-gateway bridges WebSocket, ActiveMQ (STOMP), and DDS traffic through one protocol-agnostic routing core, and speaks OMS (Open Mission Systems), UCI (Universal Command and Control Interface), and A-GRA so it can interoperate with systems built on those standards.
 
 It is an independent prototype released under the MIT License, and is not an [Open Arsenal](https://gitlab.com/open-arsenal/) project. Read [SECURITY.md](SECURITY.md) before exposing it to sensitive data.
 

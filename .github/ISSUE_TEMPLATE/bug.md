@@ -12,4 +12,4 @@ labels: bug
 
 Config file or the command you ran, if it matters.
 
-A vulnerability is not a bug ticket. See [SECURITY.md](https://github.com/jburns3141/oa-gateway/blob/main/SECURITY.md).
+A vulnerability is not a bug ticket. See [SECURITY.md](https://github.com/OpenAutonomy/oa-gateway/blob/main/SECURITY.md).

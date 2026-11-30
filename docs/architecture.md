@@ -1,6 +1,6 @@
 # Architecture
 
-OA-Gateway routes messages between protocols in a single process. The engine matches envelopes by topic and does not parse payloads. Each protocol is an adapter that translates its own frames and communicates only through that engine. A new protocol is a new adapter; it is not a change to `oa-gateway-core`.
+oa-gateway routes messages between protocols in a single process. The engine matches envelopes by topic and does not parse payloads. Each protocol is an adapter that translates its own frames and communicates only through that engine. A new protocol is a new adapter; it is not a change to `oa-gateway-core`.
 
 The adapter contract is in [writing-an-adapter.md](writing-an-adapter.md), terms are in [glossary.md](glossary.md), and configuration keys are in [configuration.md](configuration.md).
 

@@ -60,7 +60,7 @@ Inbound samples are stamped `oag.origin_adapter`. When `suppress_echo` is true (
 
 ## Who this talks to
 
-This build talks to another rustdds participant, including a second OA-Gateway process that names the same `domain_id` and topic list. A vendor CAL that already speaks DDS is the next interoperability target; it is not covered by the in-process tests. Those tests start a second rustdds participant in the same process and do not require Docker or a system DDS library.
+This build talks to another rustdds participant, including a second oa-gateway process that names the same `domain_id` and topic list. A vendor CAL that already speaks DDS is the next interoperability target; it is not covered by the in-process tests. Those tests start a second rustdds participant in the same process and do not require Docker or a system DDS library.
 
 ## Limits
 
