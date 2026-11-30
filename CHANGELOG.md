@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `open-arsenal/a-gra/standard` `v5.0a` tag (not `main`, which has since moved
   to A-GRA 6.0a). CI now runs `tests/agra_schema.rs` against
   the real fetched schema instead of silently skipping it for lack of a
-  sibling `open-ma` checkout.
+  sibling `oa-mission-autonomy` checkout.
 - `oa-gateway-stomp` now validates against the compiled XSD too, in both
   directions: an inbound MESSAGE frame before it reaches the engine, and an
   outbound SEND frame before it reaches the broker. It was the one adapter

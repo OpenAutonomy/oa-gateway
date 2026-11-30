@@ -9,7 +9,7 @@
 //! CI fetches the real XSDs with `scripts/fetch-agra-schema.sh` (pinned to
 //! the public `open-arsenal/a-gra/standard` v5.0a tag) and points
 //! `AGRA_SCHEMA_DIR` at the result. A local run without that env var falls
-//! back to the sibling `open-ma` tree (`third_party/a-gra/Schema`) in the
+//! back to the sibling `oa-mission-autonomy` tree (`third_party/a-gra/Schema`) in the
 //! demo checkout; if neither has the files, these tests skip rather than
 //! panic.
 
@@ -27,7 +27,7 @@ fn agra_schema_dir() -> PathBuf {
     if let Ok(dir) = std::env::var("AGRA_SCHEMA_DIR") {
         return PathBuf::from(dir);
     }
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../open-ma/third_party/a-gra/Schema")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../oa-mission-autonomy/third_party/a-gra/Schema")
 }
 
 /// libxml2 wants one entry point, from which it resolves
