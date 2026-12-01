@@ -27,7 +27,8 @@ fn agra_schema_dir() -> PathBuf {
     if let Ok(dir) = std::env::var("AGRA_SCHEMA_DIR") {
         return PathBuf::from(dir);
     }
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../oa-mission-autonomy/third_party/a-gra/Schema")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../oa-mission-autonomy/third_party/a-gra/Schema")
 }
 
 /// libxml2 wants one entry point, from which it resolves
