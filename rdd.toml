@@ -1,0 +1,31 @@
+# RDD config for oa-gateway. Schema: ~/.claude/oa-rdd/registry.md#rddtoml.
+# The gateway polices both faces but implements neither volume's interactions,
+# so most of its obligations are `product` with a rationale rather than a
+# standard section. The volumes are declared for the cases that do cite one.
+
+[rdd]
+version = 1
+req_prefix = "REQ-GW"
+
+[paths]
+requirements = "requirements"
+changes = "docs/changes"
+architecture = ["docs/architecture.md", "docs/configuration.md", "docs/writing-an-adapter.md"]
+# No FEATURES.md: coverage here is the schema set, not a volume's § rows.
+
+[standards."ASK-5.0a/C2"]
+title = "A-GRA ASK 5.0a Command and Control Interface Volume"
+revision = "21 APR 2026"
+fetch = "./scripts/fetch-agra-schema.sh"
+
+[checks]
+fmt = "cargo fmt --all --check"
+lint = "cargo clippy --workspace --all-targets --locked -- -D warnings"
+unit = "cargo test --workspace --locked"
+# RUSTDOCFLAGS matters: CI sets it (ci.yml) and CONTRIBUTING's gate lists it,
+# so omitting it here would declare a weaker check than the one that runs.
+docs = "RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked --document-private-items"
+
+[pr]
+base = "main"
+template = ".github/PULL_REQUEST_TEMPLATE.md"
