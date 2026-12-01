@@ -7,16 +7,15 @@ shall = """
 When schema validation is set to `reject`, the gateway shall refuse to publish
 a payload that fails its UCI schema, and shall name the violation.
 """
-source = "product"
-rationale = """
-Refusing is only half of it. A rejection a peer cannot diagnose turns a schema
-error into an unexplained drop, so the violation has to reach the publisher.
-This is the obligation `REQ-SYS-0001` relies on at the system tier.
-"""
+source = "derives:REQ-SYS-0001"
 status = "supported"
 verification = "crates/oa-gateway-testing/tests/owp_validation.rs::reject_refuses_the_publish_and_names_the_violation"
 trace = ["crates/oa-gateway-xsd-libxml/src"]
-notes = "STOMP asserts the same in `stomp_validation.rs`."
+notes = """
+Refusing is only half of it: a rejection a peer cannot diagnose turns a schema
+error into an unexplained drop, so the violation has to reach the publisher.
+STOMP asserts the same in `stomp_validation.rs`.
+"""
 
 [[requirement]]
 id = "REQ-GW-0006"
@@ -75,4 +74,23 @@ notes = """
 `review` is the weakest form and this should become a check: a test asserting
 the shipped default config enables neither TLS nor authorization. Recorded as
 `review` because no such check exists yet rather than to avoid writing one.
+"""
+
+[[requirement]]
+id = "REQ-GW-0009"
+shall = """
+The topic set the gateway publishes to the C2 edge shall exclude the native
+MA-VI topics.
+"""
+source = "derives:REQ-SYS-0002"
+status = "partial"
+verification = "review"
+trace = ["docs/architecture.md"]
+notes = """
+Met by construction and unproven. No adapter subscribes the native MA_* topics
+onto the OWP edge, but nothing asserts the absence, so this is `partial` rather
+than `supported` for the same reason the parent is: it is proven by reading.
+The check the parent's note asks for is a test that the topic set published to
+OWP excludes the native MA_* topics. That test is this repo's, not the system
+tier's, because the topic set is this repo's.
 """
