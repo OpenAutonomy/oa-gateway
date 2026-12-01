@@ -1,0 +1,96 @@
+# The network edges: UCI schema validation and transport security. These are
+# the obligations a peer can observe from outside the process.
+
+[[requirement]]
+id = "REQ-GW-0005"
+shall = """
+When schema validation is set to `reject`, the gateway shall refuse to publish
+a payload that fails its UCI schema, and shall name the violation.
+"""
+source = "derives:REQ-SYS-0001"
+status = "supported"
+verification = "crates/oa-gateway-testing/tests/owp_validation.rs::reject_refuses_the_publish_and_names_the_violation"
+trace = ["crates/oa-gateway-xsd-libxml/src"]
+notes = """
+Refusing is only half of it: a rejection a peer cannot diagnose turns a schema
+error into an unexplained drop, so the violation has to reach the publisher.
+STOMP asserts the same in `stomp_validation.rs`.
+"""
+
+[[requirement]]
+id = "REQ-GW-0006"
+shall = """
+When schema validation is set to `warn`, the gateway shall carry the message
+and shall say nothing to the client.
+"""
+source = "product"
+rationale = """
+`warn` exists so a deployment can measure conformance without dropping
+traffic. If it told the client, it would change peer behaviour and stop being
+an observation mode.
+"""
+status = "supported"
+verification = "crates/oa-gateway-testing/tests/owp_validation.rs::warn_carries_the_message_and_says_nothing_to_the_client"
+trace = ["crates/oa-gateway-xsd-libxml/src"]
+notes = "`off` does not read the payload at all: `off_does_not_look_at_the_payload`."
+
+[[requirement]]
+id = "REQ-GW-0007"
+shall = """
+A TLS listener shall refuse a plaintext client, and a client that does not
+trust the listener's certificate shall be refused.
+"""
+source = "product"
+rationale = """
+Both halves are the obligation. A listener that accepted plaintext on a TLS
+port would silently downgrade, and a client that accepted an untrusted
+certificate would make the TLS configuration decorative.
+"""
+status = "supported"
+verification = "crates/oa-gateway-testing/tests/owp_tls.rs::a_plaintext_client_cannot_talk_to_a_tls_listener"
+trace = ["crates/oa-gateway-owp/src"]
+notes = """
+The trust half is `a_client_that_does_not_trust_the_certificate_is_refused`.
+STOMP has the matching pair in `stomp_tls.rs`, and mutual TLS is covered
+separately by `owp_mtls.rs` and `stomp_mtls.rs`.
+"""
+
+[[requirement]]
+id = "REQ-GW-0008"
+shall = """
+Transport security and authorization shall be off unless configured.
+"""
+source = "product"
+rationale = """
+Stated so the default is a recorded decision rather than an accident.
+SECURITY.md and the shipped `config/default.toml` both say loopback with no
+authentication, and a reader needs that to be an obligation they can cite
+rather than an observation about today's file.
+"""
+status = "supported"
+verification = "review"
+trace = ["config/default.toml", "SECURITY.md"]
+notes = """
+`review` is the weakest form and this should become a check: a test asserting
+the shipped default config enables neither TLS nor authorization. Recorded as
+`review` because no such check exists yet rather than to avoid writing one.
+"""
+
+[[requirement]]
+id = "REQ-GW-0009"
+shall = """
+The topic set the gateway publishes to the C2 edge shall exclude the native
+MA-VI topics.
+"""
+source = "derives:REQ-SYS-0002"
+status = "partial"
+verification = "review"
+trace = ["docs/architecture.md"]
+notes = """
+Met by construction and unproven. No adapter subscribes the native MA_* topics
+onto the OWP edge, but nothing asserts the absence, so this is `partial` rather
+than `supported` for the same reason the parent is: it is proven by reading.
+The check the parent's note asks for is a test that the topic set published to
+OWP excludes the native MA_* topics. That test is this repo's, not the system
+tier's, because the topic set is this repo's.
+"""

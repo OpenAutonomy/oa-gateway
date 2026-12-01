@@ -1,0 +1,78 @@
+# The routing core: what the engine promises every adapter, independent of
+# any protocol. These are `product` obligations: no A-GRA volume specifies a
+# gateway, so the rationale carries the reason each one exists.
+
+[[requirement]]
+id = "REQ-GW-0001"
+shall = """
+The engine shall deliver a message published on any adapter to every
+subscriber whose topic and message type match, on every other adapter.
+"""
+source = "product"
+rationale = """
+This is the gateway's reason to exist. A bridge that delivers between some
+pairs of protocols and not others is not a protocol-agnostic router, and a
+peer cannot tell which pairs work without testing each one.
+"""
+status = "supported"
+verification = "crates/oa-gateway-testing/tests/stomp_bridge.rs::stomp_send_reaches_loopback"
+trace = ["crates/oa-gateway-core/src"]
+notes = """
+Verified for STOMP and DDS against loopback. The OWP leg is covered by
+`owp_stomp.rs`; no single test exercises all three at once.
+"""
+
+[[requirement]]
+id = "REQ-GW-0002"
+shall = """
+The engine shall address traffic by topic and message type only, and shall
+not require a publisher to know that a subscriber exists.
+"""
+source = "product"
+rationale = """
+Name-based addressing is what lets a peer be added without reconfiguring the
+peers it talks to. If a publisher had to name its subscribers, every new
+consumer would be a change to an existing process.
+"""
+status = "supported"
+verification = "crates/oa-gateway-testing/tests/stomp_bridge.rs::xml_root_becomes_type_hint"
+trace = ["crates/oa-gateway-core/src"]
+notes = "The type hint is derived from the XML root element, not from the peer."
+
+[[requirement]]
+id = "REQ-GW-0003"
+shall = """
+A message arriving on an adapter shall not be published back to the peer it
+arrived from.
+"""
+source = "product"
+rationale = """
+An echo back to the origin is an infinite loop across a bridge, and it is the
+failure mode a naive fan-out has. Both bridge suites assert it separately
+because each adapter does its own fan-out.
+"""
+status = "supported"
+verification = "crates/oa-gateway-testing/tests/stomp_bridge.rs::inbound_does_not_echo_back_to_broker"
+trace = ["crates/oa-gateway-core/src"]
+notes = "DDS asserts the same property as `dds_bridge.rs::loopback_pub_does_not_echo_back`."
+
+[[requirement]]
+id = "REQ-GW-0004"
+shall = """
+A new protocol shall be addable as an adapter without changing the routing
+core.
+"""
+source = "product"
+rationale = """
+The core not changing is what keeps every existing protocol's behaviour fixed
+when one is added. Stated as an obligation because it is an architectural
+promise the README makes, and nothing else would catch its erosion.
+"""
+status = "partial"
+verification = "crates/oa-gateway-adapter/tests/echo.rs::a_ping_on_demo_is_answered_with_a_pong"
+trace = ["crates/oa-gateway-adapter/src"]
+notes = """
+The echo test proves an adapter can be written against the published trait
+alone. It does not prove the core is unchanged by adding one; that would need
+a check on the core's public surface, which does not exist yet.
+"""
