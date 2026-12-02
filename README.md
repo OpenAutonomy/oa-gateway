@@ -43,7 +43,7 @@ In another terminal, send one message through the running engine:
 cargo run -p oa-gateway-bench --release -- ping --url ws://127.0.0.1:9000/
 ```
 
-Docker, ActiveMQ, DDS, and the full configuration reference are in the [guide](https://openautonomy.github.io/oa-gateway/).
+Docker, ActiveMQ, DDS, and the full configuration reference are in the [guide](https://openautonomy.github.io/oa-gateway/guide/).
 
 ## Standards
 
